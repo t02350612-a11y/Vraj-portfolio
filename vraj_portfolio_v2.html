@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vraj Patel — Data Analyst & BI Architect</title>
+<meta name="description" content="Vraj Patel — Data Analyst specializing in Power BI, DAX, and trade intelligence for the pharmaceutical industry.">
+<link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-trail" id="curTrail"></div>
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+<div class="blob blob-3"></div>
+
+<!-- SOCIAL SIDEBAR -->
+<div class="social-bar">
+  <a href="https://linkedin.com/in/vraj-patel-868380239" target="_blank" title="LinkedIn">in</a>
+  <a href="mailto:pvraj2792@gmail.com" title="Email">✉</a>
+  <a href="tel:+917211133010" title="Phone">☎</a>
+</div>
+
+<!-- RESUME BTN -->
+<a href="mailto:pvraj2792@gmail.com" class="resume-btn"><span>📄</span> Resume</a>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">VP</div>
+  <div class="nav-center"><a href="mailto:pvraj2792@gmail.com">pvraj2792@gmail.com</a></div>
+  <ul class="nav-right">
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#experience">WORK</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="document.getElementById('mobMenu').classList.toggle('active');this.classList.toggle('active')">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#skills" onclick="closeMob()">Skills</a>
+  <a href="#experience" onclick="closeMob()">Work</a>
+  <a href="#projects" onclick="closeMob()">Projects</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge" style="opacity:0;animation:fadeIn .7s .2s ease forwards">
+    <div class="dot"></div> Available for opportunities
+  </div>
+  <h1 class="hero-name" style="opacity:0;animation:fadeIn .8s .3s ease forwards">VRAJ PATEL</h1>
+  <div class="hero-roles" style="opacity:0;animation:fadeIn .8s .5s ease forwards">
+    <div class="hero-role">DATA ANALYST</div>
+    <div class="hero-role accent">BI ARCHITECT</div>
+  </div>
+  <p class="hero-desc" style="opacity:0;animation:fadeIn .8s .65s ease forwards">
+    Pharma data analyst turning complex datasets into boardroom decisions — Power BI, DAX, trade intelligence across global markets.
+  </p>
+  <div class="hero-actions" style="opacity:0;animation:fadeIn .8s .8s ease forwards">
+    <a href="#projects" class="btn-glow">View Projects</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="scroll-hint" style="opacity:0;animation:fadeIn 1s 1.2s ease forwards">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-header rv">
+    <span class="sec-num">01 //</span>
+    <h2 class="sec-title">About</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="rv-l">
+      <p class="about-text">
+        I'm a <strong>Data Analyst</strong> with hands-on experience building Power BI dashboards, DAX-based KPI models, and trade data intelligence systems — primarily in the <strong>pharmaceutical industry</strong>.
+        <br><br>
+        My work translates raw, messy datasets into <strong>boardroom-ready insights</strong> that drive real strategic decisions. From a pharma sales analytics project to an international trade intelligence dashboard adopted by senior management, I build things that actually get used.
+        <br><br>
+        Currently completing an <strong>MBA in International Business</strong> (CGPA 8.8) at Silver Oak University, Ahmedabad, with strong exposure to cross-market data analysis, Excel modelling, and BI reporting.
+      </p>
+      <div class="about-quote">
+        <p>"Not just pretty charts — actionable intelligence that moves strategy forward."</p>
+      </div>
+    </div>
+    <div class="rv-r">
+      <div class="about-info">
+        <div class="info-row"><span class="info-key">Location</span><span class="info-val">Ahmedabad, Gujarat, India</span></div>
+        <div class="info-row"><span class="info-key">Email</span><span class="info-val"><a href="mailto:pvraj2792@gmail.com">pvraj2792@gmail.com</a></span></div>
+        <div class="info-row"><span class="info-key">Phone</span><span class="info-val">+91 7211133010</span></div>
+        <div class="info-row"><span class="info-key">LinkedIn</span><span class="info-val"><a href="https://linkedin.com/in/vraj-patel-868380239" target="_blank">vraj-patel-868380239</a></span></div>
+        <div class="info-row"><span class="info-key">Languages</span><span class="info-val">English · Hindi · Gujarati</span></div>
+        <div class="info-row"><span class="info-key">Status</span><span class="info-val" style="color:var(--purple)">Open to Opportunities</span></div>
+      </div>
+      <div class="badge-area">
+        <div class="badge-title">Certifications</div>
+        <div class="badges">
+          <div class="badge">Deloitte Data Analytics</div>
+          <div class="badge">TATA Data Visualisation</div>
+          <div class="badge">British Airways Data Science</div>
+          <div class="badge">West-Coast Pharma — BD Executive</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header rv">
+    <span class="sec-num">02 //</span>
+    <h2 class="sec-title">Skills</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-wrap">
+    <div class="skill-card open rv" id="sk1">
+      <div class="skill-head" onclick="toggleSkill('sk1')">
+        <h3><span>📊</span> Data Visualisation & BI</h3>
+        <span class="skill-toggle">+</span>
+      </div>
+      <div class="skill-body" style="max-height:200px">
+        <div class="skill-body-inner">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">DAX Measures</span>
+          <span class="skill-tag">Dashboard Design</span>
+          <span class="skill-tag">Star Schema Modelling</span>
+          <span class="skill-tag">KPI Reporting</span>
+          <span class="skill-tag">Data Storytelling</span>
+        </div>
+      </div>
+    </div>
+    <div class="skill-card rv" id="sk2">
+      <div class="skill-head" onclick="toggleSkill('sk2')">
+        <h3><span>🔢</span> Spreadsheet & SQL</h3>
+        <span class="skill-toggle">+</span>
+      </div>
+      <div class="skill-body">
+        <div class="skill-body-inner">
+          <span class="skill-tag">Advanced Excel</span>
+          <span class="skill-tag">Pivot Tables & XLOOKUP</span>
+          <span class="skill-tag">SQL (Joins, Subqueries)</span>
+          <span class="skill-tag">CAGR Modelling</span>
+          <span class="skill-tag">Macro Automation</span>
+        </div>
+      </div>
+    </div>
+    <div class="skill-card rv" id="sk3">
+      <div class="skill-head" onclick="toggleSkill('sk3')">
+        <h3><span>🌍</span> Business & Domain</h3>
+        <span class="skill-toggle">+</span>
+      </div>
+      <div class="skill-body">
+        <div class="skill-body-inner">
+          <span class="skill-tag">Trade Data Intelligence</span>
+          <span class="skill-tag">Pharma Industry</span>
+          <span class="skill-tag">Market Analysis</span>
+          <span class="skill-tag">CRM Platforms</span>
+          <span class="skill-tag">International Business</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience">
+  <div class="sec-header rv">
+    <span class="sec-num">03 //</span>
+    <h2 class="sec-title">Experience & Education</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item rv">
+      <div class="tl-type">Experience</div>
+      <div class="tl-period">Aug 2025 – Apr 2026 · 9 months</div>
+      <div class="tl-title">West Coast Pharmaceutical</div>
+      <div class="tl-sub">Business Development Executive — Data & Analytics Focus</div>
+      <ul class="tl-list">
+        <li>Built Power BI dashboards and DAX-based KPI models analysing trade data, sales performance, and regional market trends — outputs used directly by senior management.</li>
+        <li>Performed EDA on 3 years of import/export records across 4 countries; identified CAGR trends, supplier share shifts, and demand patterns for CIS market entry.</li>
+        <li>Automated manual Excel reporting workflows via Power BI, achieving ~40% reduction in reporting effort.</li>
+        <li>Conducted competitor and market analysis using Excel pivot models and CRM data across CIS and SEA regions.</li>
+        <li>Supported export documentation for 40+ country markets with WHO-GMP standards and regulatory data.</li>
+      </ul>
+      <div class="tl-chips">
+        <span class="tl-chip">40% less reporting time</span>
+        <span class="tl-chip">100+ leads tracked</span>
+        <span class="tl-chip">4 global markets</span>
+        <span class="tl-chip">40+ countries</span>
+      </div>
+    </div>
+    <div class="tl-item rv">
+      <div class="tl-type">Education</div>
+      <div class="tl-period">2024 – 2026</div>
+      <div class="tl-title">MBA — International Business</div>
+      <div class="tl-sub">Silver Oak University, Ahmedabad</div>
+      <div class="tl-tags">
+        <span class="tl-tag hl">CGPA: 8.8</span>
+        <span class="tl-tag hl">Graduating 2026</span>
+        <span class="tl-tag">Cross-market analysis</span>
+        <span class="tl-tag">BI Reporting</span>
+      </div>
+    </div>
+    <div class="tl-item rv">
+      <div class="tl-type">Education</div>
+      <div class="tl-period">2021 – 2024</div>
+      <div class="tl-title">BBA — Finance</div>
+      <div class="tl-sub">Khyati School of Business Administration</div>
+      <div class="tl-tags">
+        <span class="tl-tag">Finance Specialisation</span>
+        <span class="tl-tag">Business Foundations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header rv">
+    <span class="sec-num">04 //</span>
+    <h2 class="sec-title">Projects</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card rv">
+      <div class="proj-num">01</div>
+      <div class="proj-tag">Power BI · Pharma Analytics</div>
+      <h3 class="proj-name">Advance Pharma — Sales Analytics Dashboard</h3>
+      <p class="proj-desc">End-to-end pharmaceutical sales intelligence, from raw data to boardroom-ready visual storytelling.</p>
+      <ul class="proj-list">
+        <li>Product-wise revenue, regional performance and sales rep KPIs</li>
+        <li>Dynamic DAX: revenue vs. targets, profit margins, MoM growth</li>
+        <li>Star schema model across sales, products, regions and reps tables</li>
+        <li>Drill-through by territory and product line</li>
+      </ul>
+      <div class="proj-tools">
+        <span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Star Schema</span>
+      </div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-num">02</div>
+      <div class="proj-tag">Power BI · Trade Intelligence</div>
+      <h3 class="proj-name">International Trade Intelligence Dashboard</h3>
+      <p class="proj-desc">3-year import/export analysis across 4 CIS & Eastern European markets — adopted by senior management.</p>
+      <ul class="proj-list">
+        <li>Data for Armenia, Belarus, Romania & Ukraine — CAGR, supplier concentration</li>
+        <li>Identified high-growth therapeutic segments for CIS distributors</li>
+        <li>Completed in first 6 months; became BD team's reference tool</li>
+      </ul>
+      <div class="proj-tools">
+        <span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Excel</span><span class="proj-tool">CIS Markets</span>
+      </div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-num">03</div>
+      <div class="proj-tag">Power BI · Automation</div>
+      <h3 class="proj-name">Sales Performance Analytics Dashboard</h3>
+      <p class="proj-desc">Converted manual Excel reporting into a live Power BI dashboard — cutting reporting time by 40%.</p>
+      <ul class="proj-list">
+        <li>Revenue vs. targets, profit margins and regional KPIs in real time</li>
+        <li>Self-serve filtering by market and period for quarterly BD planning</li>
+        <li>~40% reduction in manual reporting effort</li>
+      </ul>
+      <div class="proj-tools">
+        <span class="proj-tool">Power BI</span><span class="proj-tool">Excel</span><span class="proj-tool">KPI Automation</span>
+      </div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-num">04</div>
+      <div class="proj-tag">CRM · HTML Dashboard</div>
+      <h3 class="proj-name">Varanasi CRM Analytics Dashboard</h3>
+      <p class="proj-desc">Full web-based CRM dashboard for doctor-wise prescription analytics and chemist channel performance.</p>
+      <ul class="proj-list">
+        <li>839 records — monthly CRM trend, product-wise share, top doctor rankings</li>
+        <li>Interactive filters: doctor, product, chemist, month range</li>
+        <li>Chart.js-powered line, bar, doughnut and area visualisations</li>
+      </ul>
+      <div class="proj-tools">
+        <span class="proj-tool">HTML</span><span class="proj-tool">CSS</span><span class="proj-tool">Chart.js</span><span class="proj-tool">CRM Data</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sec-header rv">
+    <span class="sec-num">05 //</span>
+    <h2 class="sec-title">Certifications</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="proj-grid">
+    <div class="proj-card rv">
+      <div class="proj-tag">Deloitte × Forage</div>
+      <h3 class="proj-name">Data Analytics Job Simulation</h3>
+      <ul class="proj-list"><li>Data Analysis</li><li>Forensic Technology</li></ul>
+      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-tag">TATA × Forage</div>
+      <h3 class="proj-name">Data Visualisation: Empowering Business with Effective Insights</h3>
+      <ul class="proj-list"><li>Framing the Business Scenario</li><li>Choosing the Right Visuals</li><li>Creating Effective Visuals</li><li>Communicating Insights</li></ul>
+      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
+    </div>
+    <div class="proj-card rv">
+      <div class="proj-tag">British Airways × Forage</div>
+      <h3 class="proj-name">Data Science Job Simulation</h3>
+      <ul class="proj-list"><li>Modelling lounge eligibility at Heathrow T3</li><li>Predicting customer buying behaviour</li></ul>
+      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
+    </div>
+    <div class="proj-card rv" style="border-color:var(--purple-border)">
+      <div class="proj-tag" style="color:var(--purple)">West-Coast Pharmaceuticals</div>
+      <h3 class="proj-name">BD Executive — Intermediate Level</h3>
+      <ul class="proj-list"><li>Pharma & Export Business Development</li><li>Internal Capability Development Program</li><li>Authorized by Mr. Kamlesh Patel, M.D.</li></ul>
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;background:var(--purple-glow);border:1px solid var(--purple-border);border-radius:6px;font-family:var(--mono);font-size:.6rem;color:var(--purple)">✦ Professional Certification</div>
+      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Issued 02 Feb 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="techstack">
+  <div class="sec-header rv">
+    <span class="sec-num">06 //</span>
+    <h2 class="sec-title">Tech Stack</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="tech-cloud rv">
+    <div class="tech-pill" style="--dur:3.5s;--del:0s">Power BI</div>
+    <div class="tech-pill" style="--dur:4.2s;--del:.3s">DAX</div>
+    <div class="tech-pill" style="--dur:3.8s;--del:.6s">Advanced Excel</div>
+    <div class="tech-pill" style="--dur:4.5s;--del:.1s">SQL</div>
+    <div class="tech-pill" style="--dur:3.2s;--del:.8s">Pivot Tables</div>
+    <div class="tech-pill" style="--dur:4s;--del:.4s">XLOOKUP</div>
+    <div class="tech-pill" style="--dur:3.6s;--del:.7s">Star Schema</div>
+    <div class="tech-pill" style="--dur:4.3s;--del:.2s">CAGR Modelling</div>
+    <div class="tech-pill" style="--dur:3.9s;--del:.5s">CRM</div>
+    <div class="tech-pill" style="--dur:4.1s;--del:.9s">Chart.js</div>
+    <div class="tech-pill" style="--dur:3.4s;--del:.35s">HTML / CSS</div>
+    <div class="tech-pill" style="--dur:4.4s;--del:.65s">Trade Intelligence</div>
+    <div class="tech-pill" style="--dur:3.7s;--del:.15s">KPI Design</div>
+    <div class="tech-pill" style="--dur:4.6s;--del:.45s">Data Storytelling</div>
+    <div class="tech-pill" style="--dur:3.3s;--del:.55s">Market Analysis</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header rv">
+    <span class="sec-num">07 //</span>
+    <h2 class="sec-title">Contact</h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="rv-l">
+      <h2 class="contact-hl">Let's<br>work<br><span>together.</span></h2>
+      <p class="contact-sub">Open to data analyst roles, business intelligence positions, and consulting opportunities — locally in Ahmedabad or remotely across global markets.</p>
+    </div>
+    <div class="contact-links rv-r">
+      <a href="mailto:pvraj2792@gmail.com" class="c-link">
+        <div class="c-left"><div class="c-icon">✉</div><div><div class="c-name">Email</div><div class="c-val">pvraj2792@gmail.com</div></div></div>
+        <div class="c-arrow">→</div>
+      </a>
+      <a href="tel:+917211133010" class="c-link">
+        <div class="c-left"><div class="c-icon">📞</div><div><div class="c-name">Phone</div><div class="c-val">+91 7211133010</div></div></div>
+        <div class="c-arrow">→</div>
+      </a>
+      <a href="https://linkedin.com/in/vraj-patel-868380239" target="_blank" class="c-link">
+        <div class="c-left"><div class="c-icon" style="font-weight:700;font-size:.75rem">in</div><div><div class="c-name">LinkedIn</div><div class="c-val">vraj-patel-868380239</div></div></div>
+        <div class="c-arrow">→</div>
+      </a>
+      <div class="c-link" style="cursor:default">
+        <div class="c-left"><div class="c-icon">📍</div><div><div class="c-name">Location</div><div class="c-val">Ahmedabad, Gujarat, India</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-text">© 2026 Vraj Patel · Built with purpose</div>
+  <div class="ft-text">Designed & Developed by <span>Vraj Patel</span></div>
+</footer>
+
+<style>@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}</style>
+<script>
+// Cursor
+const cur=document.getElementById('cur'),trail=document.getElementById('curTrail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){tx+=(mx-tx)*.12;ty+=(my-ty)*.12;trail.style.left=tx+'px';trail.style.top=ty+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('hover'));el.addEventListener('mouseleave',()=>cur.classList.remove('hover'))});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+// Reveal
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el=>io.observe(el));
+
+// Skills accordion
+function toggleSkill(id){
+  const card=document.getElementById(id);
+  const body=card.querySelector('.skill-body');
+  if(card.classList.contains('open')){card.classList.remove('open');body.style.maxHeight='0'}
+  else{document.querySelectorAll('.skill-card.open').forEach(c=>{c.classList.remove('open');c.querySelector('.skill-body').style.maxHeight='0'});card.classList.add('open');body.style.maxHeight=body.scrollHeight+'px'}
+}
+
+// Mobile menu
+function closeMob(){document.getElementById('mobMenu').classList.remove('active');document.getElementById('hamburger').classList.remove('active')}
+</script>
+</body>
+</html>
