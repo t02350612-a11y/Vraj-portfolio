@@ -5,7 +5,222 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vraj Patel — Data Analyst & BI Architect</title>
 <meta name="description" content="Vraj Patel — Data Analyst specializing in Power BI, DAX, and trade intelligence for the pharmaceutical industry.">
-<link rel="stylesheet" href="portfolio.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#06060e;--bg2:#0d0d18;--bg3:#12121f;--border:#1c1c2e;
+  --text:#eeeef8;--muted:#64648a;--purple:#b09fff;--purple-dim:#7c5cbf;
+  --purple-glow:rgba(176,159,255,.07);--purple-border:rgba(176,159,255,.18);
+  --accent:#ffd166;--accent2:#06d6a0;--mono:'Space Mono',monospace;--sans:'Syne',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden;line-height:1.6}
+
+/* CURSOR */
+.cursor,.cursor-trail{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%)}
+.cursor{width:10px;height:10px;background:var(--purple);transition:transform .15s,background .15s}
+.cursor-trail{width:30px;height:30px;border:1px solid var(--purple-border);transition:left .08s,top .08s}
+.cursor.hover{transform:translate(-50%,-50%) scale(2.5);background:transparent;border:1px solid var(--purple)}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");opacity:.4;pointer-events:none;z-index:0}
+
+/* BLOBS */
+.blob{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:blobMove 12s ease-in-out infinite alternate}
+.blob-1{width:600px;height:600px;background:rgba(176,159,255,.055);top:-150px;left:-150px;animation-delay:0s}
+.blob-2{width:450px;height:450px;background:rgba(255,209,102,.035);bottom:50px;right:-100px;animation-delay:-4s}
+.blob-3{width:350px;height:350px;background:rgba(6,214,160,.03);top:40%;left:45%;animation-delay:-8s}
+@keyframes blobMove{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,20px) scale(1.05)}}
+
+/* SOCIAL BAR */
+.social-bar{position:fixed;left:28px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;z-index:100;align-items:center}
+.social-bar::before,.social-bar::after{content:'';display:block;width:1px;height:60px;background:linear-gradient(to bottom,transparent,var(--border))}
+.social-bar::after{background:linear-gradient(to top,transparent,var(--border))}
+.social-bar a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.05em;transition:color .2s,transform .2s}
+.social-bar a:hover{color:var(--purple);transform:translateX(3px)}
+
+/* RESUME BTN */
+.resume-btn{position:fixed;right:28px;top:50%;transform:translateY(-50%) rotate(90deg);color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.6rem;letter-spacing:.2em;display:flex;align-items:center;gap:8px;z-index:100;transition:color .2s;white-space:nowrap;cursor:pointer;background:none;border:none}
+.resume-btn:hover{color:var(--purple)}
+.resume-btn::after{content:'';display:inline-block;width:40px;height:1px;background:currentColor;transition:width .3s}
+.resume-btn:hover::after{width:60px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:22px 72px;display:flex;align-items:center;justify-content:space-between;transition:all .35s}
+nav.scrolled{background:rgba(6,6,14,.88);backdrop-filter:blur(20px);padding:14px 72px;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:var(--mono);font-size:.95rem;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.05em}
+.nav-center a{font-family:var(--mono);font-size:.62rem;color:var(--muted);text-decoration:none;letter-spacing:.1em;transition:color .2s}
+.nav-center a:hover{color:var(--text)}
+.nav-right{list-style:none;display:flex;gap:36px}
+.nav-right a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em;transition:color .2s;position:relative}
+.nav-right a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1px;background:var(--purple);transition:width .3s}
+.nav-right a:hover{color:var(--purple)}
+.nav-right a:hover::after{width:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:300}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:.3s}
+.hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+/* MOBILE MENU */
+.mobile-menu{position:fixed;inset:0;background:rgba(6,6,14,.98);z-index:250;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;transform:translateX(100%);transition:transform .4s cubic-bezier(.77,0,.175,1)}
+.mobile-menu.active{transform:translateX(0)}
+.mobile-menu a{font-family:var(--mono);font-size:1.3rem;color:var(--text);text-decoration:none;letter-spacing:.18em;transition:color .2s}
+.mobile-menu a:hover{color:var(--purple)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 120px 80px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.62rem;color:var(--muted);letter-spacing:.12em;border:1px solid var(--border);padding:7px 16px;border-radius:100px;margin-bottom:36px;width:fit-content;background:var(--bg2)}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade8088;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(74,222,128,.5)}50%{box-shadow:0 0 0 8px rgba(74,222,128,0)}}
+.hero-name{font-size:clamp(3.8rem,10vw,9rem);font-weight:800;line-height:.95;letter-spacing:-.03em;margin-bottom:20px;background:linear-gradient(150deg,var(--text) 30%,var(--purple) 70%,var(--accent) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-roles{display:flex;gap:12px;margin-bottom:32px;flex-wrap:wrap}
+.hero-role{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;color:var(--muted);padding:6px 16px;border:1px solid var(--border);border-radius:4px;background:var(--bg2)}
+.hero-role.accent{border-color:var(--purple-border);color:var(--purple);background:var(--purple-glow)}
+.hero-desc{max-width:580px;font-size:1.05rem;color:var(--muted);line-height:1.85;margin-bottom:44px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px}
+.btn-glow{padding:14px 30px;background:var(--purple);color:#06060e;text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;font-weight:700;border-radius:8px;transition:all .25s;box-shadow:0 0 0 0 rgba(176,159,255,.4)}
+.btn-glow:hover{background:var(--accent);transform:translateY(-3px);box-shadow:0 12px 30px rgba(176,159,255,.25)}
+.btn-ghost{padding:14px 30px;border:1px solid var(--border);color:var(--text);text-decoration:none;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;border-radius:8px;transition:all .25s;background:var(--bg2)}
+.btn-ghost:hover{border-color:var(--purple-border);color:var(--purple);transform:translateY(-3px)}
+.scroll-hint{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.18em}
+.scroll-line{width:48px;height:1px;background:linear-gradient(to right,var(--purple),transparent);animation:scrollAnim 1.8s ease infinite}
+@keyframes scrollAnim{0%{width:0;opacity:0;margin-left:0}50%{width:48px;opacity:1}100%{width:0;opacity:0;margin-left:48px}}
+
+/* COUNTER STRIP */
+.counter-strip{display:flex;gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0 0 0;position:relative;z-index:1;overflow:hidden}
+.counter-item{flex:1;padding:28px 24px;text-align:center;border-right:1px solid var(--border);position:relative}
+.counter-item:last-child{border-right:none}
+.counter-item::before{content:'';position:absolute;inset:0;background:var(--purple-glow);opacity:0;transition:opacity .3s}
+.counter-item:hover::before{opacity:1}
+.counter-num{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,var(--purple),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:6px}
+.counter-label{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.14em}
+
+/* SECTIONS */
+section{padding:100px 120px;position:relative;z-index:1}
+.sec-header{display:flex;align-items:center;gap:16px;margin-bottom:64px}
+.sec-num{font-family:var(--mono);font-size:.62rem;color:var(--purple);letter-spacing:.18em}
+.sec-title{font-size:clamp(2rem,3.5vw,3rem);font-weight:800;letter-spacing:-.03em}
+.sec-line{flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:start}
+.about-text{color:var(--muted);line-height:1.95;font-size:.95rem;margin-bottom:30px}
+.about-text strong{color:var(--text)}
+.about-quote{border-left:2px solid var(--purple);padding:12px 20px;margin-top:20px;background:var(--purple-glow);border-radius:0 8px 8px 0}
+.about-quote p{font-family:var(--mono);font-size:.78rem;color:var(--purple);line-height:1.7;font-style:italic}
+.about-info{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:26px;margin-bottom:20px}
+.info-row{display:flex;gap:14px;padding:10px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-key{font-family:var(--mono);font-size:.6rem;color:var(--muted);letter-spacing:.1em;min-width:82px;padding-top:2px}
+.info-val{font-size:.85rem;color:var(--text)}
+.info-val a{color:var(--purple);text-decoration:none;transition:opacity .2s}
+.info-val a:hover{opacity:.7}
+.badge-area{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px}
+.badge-title{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.18em;margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-family:var(--mono);font-size:.58rem;padding:5px 13px;border:1px solid var(--purple-border);border-radius:100px;color:var(--purple);background:var(--purple-glow)}
+
+/* SKILLS */
+.skills-wrap{display:flex;flex-direction:column;gap:10px}
+.skill-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.skill-card:hover,.skill-card.open{border-color:var(--purple-border);box-shadow:0 0 30px var(--purple-glow)}
+.skill-head{display:flex;justify-content:space-between;align-items:center;padding:22px 26px;cursor:pointer;user-select:none}
+.skill-head h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:12px}
+.skill-toggle{font-family:var(--mono);font-size:1.3rem;color:var(--muted);transition:transform .3s,color .2s;line-height:1}
+.skill-card.open .skill-toggle{transform:rotate(45deg);color:var(--purple)}
+.skill-body{max-height:0;overflow:hidden;transition:max-height .38s ease}
+.skill-body-inner{padding:0 26px 22px;display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{font-family:var(--mono);font-size:.62rem;padding:7px 15px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);letter-spacing:.06em;transition:all .2s}
+.skill-tag:hover{border-color:var(--purple-border);color:var(--purple)}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:28px;position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:1px;background:linear-gradient(to bottom,var(--purple),var(--border),transparent)}
+.tl-item{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:30px;position:relative;transition:all .25s}
+.tl-item:hover{border-color:var(--purple-border);box-shadow:0 8px 40px rgba(176,159,255,.08);transform:translateX(4px)}
+.tl-item::before{content:'';position:absolute;left:-33px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--border);transition:all .25s}
+.tl-item:hover::before{border-color:var(--purple);background:var(--purple-glow);box-shadow:0 0 10px var(--purple)}
+.tl-type{font-family:var(--mono);font-size:.56rem;color:var(--purple);letter-spacing:.2em;margin-bottom:6px}
+.tl-period{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-bottom:10px}
+.tl-title{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.tl-sub{font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.tl-list{padding-left:16px;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.tl-list li{font-size:.82rem;color:var(--muted);line-height:1.75}
+.tl-chips,.tl-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tl-chip{font-family:var(--mono);font-size:.56rem;padding:4px 11px;background:var(--purple-glow);border:1px solid var(--purple-border);border-radius:100px;color:var(--purple)}
+.tl-tag{font-family:var(--mono);font-size:.58rem;padding:4px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;color:var(--muted)}
+.tl-tag.hl{background:var(--purple-glow);border-color:var(--purple-border);color:var(--purple)}
+
+/* PROJECTS */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.proj-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:30px;transition:all .3s;position:relative;overflow:hidden}
+.proj-card::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 0%,var(--purple-glow),transparent 65%);opacity:0;transition:opacity .3s}
+.proj-card:hover{border-color:var(--purple-border);transform:translateY(-6px);box-shadow:0 20px 50px rgba(176,159,255,.1)}
+.proj-card:hover::after{opacity:1}
+.proj-num{font-family:var(--mono);font-size:3.5rem;font-weight:700;color:var(--border);line-height:1;margin-bottom:10px;transition:color .3s}
+.proj-card:hover .proj-num{color:var(--purple-border)}
+.proj-tag{font-family:var(--mono);font-size:.58rem;color:var(--purple);letter-spacing:.14em;margin-bottom:12px}
+.proj-name{font-size:1.05rem;font-weight:700;margin-bottom:10px;line-height:1.4}
+.proj-desc{font-size:.83rem;color:var(--muted);margin-bottom:14px;line-height:1.75}
+.proj-list{padding-left:14px;display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.proj-list li{font-size:.8rem;color:var(--muted);line-height:1.65}
+.proj-tools{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tool{font-family:var(--mono);font-size:.56rem;padding:4px 10px;background:var(--bg3);border:1px solid var(--border);border-radius:4px;color:var(--muted);transition:all .2s}
+.proj-tool:hover{border-color:var(--purple-border);color:var(--purple)}
+
+/* TECH CLOUD */
+.tech-cloud{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:20px 0}
+.tech-pill{font-family:var(--mono);font-size:.72rem;padding:11px 22px;border:1px solid var(--border);border-radius:100px;color:var(--muted);background:var(--bg2);animation:float var(--dur,3s) var(--del,0s) ease-in-out infinite alternate;transition:all .25s;cursor:default}
+.tech-pill:hover{border-color:var(--purple-border);color:var(--purple);background:var(--purple-glow);transform:scale(1.08);box-shadow:0 4px 20px var(--purple-glow)}
+@keyframes float{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+.contact-hl{font-size:clamp(2.8rem,5.5vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-.04em}
+.contact-hl span{background:linear-gradient(135deg,var(--purple),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.contact-sub{color:var(--muted);font-size:.9rem;line-height:1.85;margin-top:22px}
+.contact-links{display:flex;flex-direction:column;gap:12px}
+.c-link{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;background:var(--bg2);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);transition:all .25s}
+.c-link:hover{border-color:var(--purple-border);transform:translateX(6px);background:var(--bg3)}
+.c-left{display:flex;align-items:center;gap:16px}
+.c-icon{width:38px;height:38px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;transition:all .25s}
+.c-link:hover .c-icon{border-color:var(--purple-border);background:var(--purple-glow)}
+.c-name{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.12em;margin-bottom:3px}
+.c-val{font-size:.85rem;color:var(--text)}
+.c-arrow{font-family:var(--mono);color:var(--muted);transition:color .25s,transform .25s}
+.c-link:hover .c-arrow{color:var(--purple);transform:translateX(5px)}
+
+/* FOOTER */
+footer{padding:44px 120px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.ft-text{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:.1em}
+.ft-text span{color:var(--purple)}
+
+/* REVEAL */
+.rv,.rv-l,.rv-r{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv-l{transform:translateX(-30px)}
+.rv-r{transform:translateX(30px)}
+.rv.vis,.rv-l.vis,.rv-r.vis{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:18px 24px}
+  nav.scrolled{padding:12px 24px}
+  .nav-center,.nav-right{display:none}
+  .hamburger{display:flex}
+  .hero{padding:100px 24px 60px}
+  section{padding:70px 24px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .proj-grid{grid-template-columns:1fr}
+  .counter-strip{flex-wrap:wrap}
+  .counter-item{min-width:50%;border-bottom:1px solid var(--border)}
+  footer{padding:30px 24px;flex-direction:column;gap:10px;text-align:center}
+  .social-bar,.resume-btn{display:none}
+  .timeline{padding-left:16px}
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+</style>
 </head>
 <body>
 
@@ -15,17 +230,14 @@
 <div class="blob blob-2"></div>
 <div class="blob blob-3"></div>
 
-<!-- SOCIAL SIDEBAR -->
 <div class="social-bar">
   <a href="https://linkedin.com/in/vraj-patel-868380239" target="_blank" title="LinkedIn">in</a>
   <a href="mailto:pvraj2792@gmail.com" title="Email">✉</a>
   <a href="tel:+917211133010" title="Phone">☎</a>
 </div>
 
-<!-- RESUME BTN -->
-<a href="mailto:pvraj2792@gmail.com" class="resume-btn"><span>📄</span> Resume</a>
+<button class="resume-btn" onclick="downloadResume()" title="Download Resume">RESUME</button>
 
-<!-- NAV -->
 <nav id="nav">
   <div class="nav-logo">VP</div>
   <div class="nav-center"><a href="mailto:pvraj2792@gmail.com">pvraj2792@gmail.com</a></div>
@@ -49,7 +261,6 @@
   <a href="#contact" onclick="closeMob()">Contact</a>
 </div>
 
-<!-- HERO -->
 <section class="hero" id="home">
   <div class="hero-badge" style="opacity:0;animation:fadeIn .7s .2s ease forwards">
     <div class="dot"></div> Available for opportunities
@@ -72,7 +283,14 @@
   </div>
 </section>
 
-<!-- ABOUT -->
+<div class="counter-strip">
+  <div class="counter-item rv"><div class="counter-num">9<span style="font-size:1.4rem">mo</span></div><div class="counter-label">Industry Experience</div></div>
+  <div class="counter-item rv"><div class="counter-num">40<span style="font-size:1.4rem">%</span></div><div class="counter-label">Reporting Time Saved</div></div>
+  <div class="counter-item rv"><div class="counter-num">4</div><div class="counter-label">Global Markets</div></div>
+  <div class="counter-item rv"><div class="counter-num">100<span style="font-size:1.4rem">+</span></div><div class="counter-label">Leads Tracked</div></div>
+  <div class="counter-item rv"><div class="counter-num">8.8</div><div class="counter-label">MBA CGPA</div></div>
+</div>
+
 <section id="about">
   <div class="sec-header rv">
     <span class="sec-num">01 //</span>
@@ -114,7 +332,6 @@
   </div>
 </section>
 
-<!-- SKILLS -->
 <section id="skills">
   <div class="sec-header rv">
     <span class="sec-num">02 //</span>
@@ -129,12 +346,7 @@
       </div>
       <div class="skill-body" style="max-height:200px">
         <div class="skill-body-inner">
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">DAX Measures</span>
-          <span class="skill-tag">Dashboard Design</span>
-          <span class="skill-tag">Star Schema Modelling</span>
-          <span class="skill-tag">KPI Reporting</span>
-          <span class="skill-tag">Data Storytelling</span>
+          <span class="skill-tag">Power BI</span><span class="skill-tag">DAX Measures</span><span class="skill-tag">Dashboard Design</span><span class="skill-tag">Star Schema Modelling</span><span class="skill-tag">KPI Reporting</span><span class="skill-tag">Data Storytelling</span>
         </div>
       </div>
     </div>
@@ -145,11 +357,7 @@
       </div>
       <div class="skill-body">
         <div class="skill-body-inner">
-          <span class="skill-tag">Advanced Excel</span>
-          <span class="skill-tag">Pivot Tables & XLOOKUP</span>
-          <span class="skill-tag">SQL (Joins, Subqueries)</span>
-          <span class="skill-tag">CAGR Modelling</span>
-          <span class="skill-tag">Macro Automation</span>
+          <span class="skill-tag">Advanced Excel</span><span class="skill-tag">Pivot Tables & XLOOKUP</span><span class="skill-tag">SQL (Joins, Subqueries)</span><span class="skill-tag">CAGR Modelling</span><span class="skill-tag">Macro Automation</span>
         </div>
       </div>
     </div>
@@ -160,18 +368,13 @@
       </div>
       <div class="skill-body">
         <div class="skill-body-inner">
-          <span class="skill-tag">Trade Data Intelligence</span>
-          <span class="skill-tag">Pharma Industry</span>
-          <span class="skill-tag">Market Analysis</span>
-          <span class="skill-tag">CRM Platforms</span>
-          <span class="skill-tag">International Business</span>
+          <span class="skill-tag">Trade Data Intelligence</span><span class="skill-tag">Pharma Industry</span><span class="skill-tag">Market Analysis</span><span class="skill-tag">CRM Platforms</span><span class="skill-tag">International Business</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE & EDUCATION -->
 <section id="experience">
   <div class="sec-header rv">
     <span class="sec-num">03 //</span>
@@ -192,10 +395,7 @@
         <li>Supported export documentation for 40+ country markets with WHO-GMP standards and regulatory data.</li>
       </ul>
       <div class="tl-chips">
-        <span class="tl-chip">40% less reporting time</span>
-        <span class="tl-chip">100+ leads tracked</span>
-        <span class="tl-chip">4 global markets</span>
-        <span class="tl-chip">40+ countries</span>
+        <span class="tl-chip">40% less reporting time</span><span class="tl-chip">100+ leads tracked</span><span class="tl-chip">4 global markets</span><span class="tl-chip">40+ countries</span>
       </div>
     </div>
     <div class="tl-item rv">
@@ -204,10 +404,7 @@
       <div class="tl-title">MBA — International Business</div>
       <div class="tl-sub">Silver Oak University, Ahmedabad</div>
       <div class="tl-tags">
-        <span class="tl-tag hl">CGPA: 8.8</span>
-        <span class="tl-tag hl">Graduating 2026</span>
-        <span class="tl-tag">Cross-market analysis</span>
-        <span class="tl-tag">BI Reporting</span>
+        <span class="tl-tag hl">CGPA: 8.8</span><span class="tl-tag hl">Graduating 2026</span><span class="tl-tag">Cross-market analysis</span><span class="tl-tag">BI Reporting</span>
       </div>
     </div>
     <div class="tl-item rv">
@@ -216,14 +413,12 @@
       <div class="tl-title">BBA — Finance</div>
       <div class="tl-sub">Khyati School of Business Administration</div>
       <div class="tl-tags">
-        <span class="tl-tag">Finance Specialisation</span>
-        <span class="tl-tag">Business Foundations</span>
+        <span class="tl-tag">Finance Specialisation</span><span class="tl-tag">Business Foundations</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PROJECTS -->
 <section id="projects">
   <div class="sec-header rv">
     <span class="sec-num">04 //</span>
@@ -242,9 +437,7 @@
         <li>Star schema model across sales, products, regions and reps tables</li>
         <li>Drill-through by territory and product line</li>
       </ul>
-      <div class="proj-tools">
-        <span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Star Schema</span>
-      </div>
+      <div class="proj-tools"><span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Star Schema</span></div>
     </div>
     <div class="proj-card rv">
       <div class="proj-num">02</div>
@@ -256,9 +449,7 @@
         <li>Identified high-growth therapeutic segments for CIS distributors</li>
         <li>Completed in first 6 months; became BD team's reference tool</li>
       </ul>
-      <div class="proj-tools">
-        <span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Excel</span><span class="proj-tool">CIS Markets</span>
-      </div>
+      <div class="proj-tools"><span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Excel</span><span class="proj-tool">CIS Markets</span></div>
     </div>
     <div class="proj-card rv">
       <div class="proj-num">03</div>
@@ -270,9 +461,7 @@
         <li>Self-serve filtering by market and period for quarterly BD planning</li>
         <li>~40% reduction in manual reporting effort</li>
       </ul>
-      <div class="proj-tools">
-        <span class="proj-tool">Power BI</span><span class="proj-tool">Excel</span><span class="proj-tool">KPI Automation</span>
-      </div>
+      <div class="proj-tools"><span class="proj-tool">Power BI</span><span class="proj-tool">Excel</span><span class="proj-tool">KPI Automation</span></div>
     </div>
     <div class="proj-card rv">
       <div class="proj-num">04</div>
@@ -284,14 +473,11 @@
         <li>Interactive filters: doctor, product, chemist, month range</li>
         <li>Chart.js-powered line, bar, doughnut and area visualisations</li>
       </ul>
-      <div class="proj-tools">
-        <span class="proj-tool">HTML</span><span class="proj-tool">CSS</span><span class="proj-tool">Chart.js</span><span class="proj-tool">CRM Data</span>
-      </div>
+      <div class="proj-tools"><span class="proj-tool">HTML</span><span class="proj-tool">CSS</span><span class="proj-tool">Chart.js</span><span class="proj-tool">CRM Data</span></div>
     </div>
   </div>
 </section>
 
-<!-- CERTIFICATIONS -->
 <section id="certifications">
   <div class="sec-header rv">
     <span class="sec-num">05 //</span>
@@ -303,31 +489,30 @@
       <div class="proj-tag">Deloitte × Forage</div>
       <h3 class="proj-name">Data Analytics Job Simulation</h3>
       <ul class="proj-list"><li>Data Analysis</li><li>Forensic Technology</li></ul>
-      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
+      <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
     </div>
     <div class="proj-card rv">
       <div class="proj-tag">TATA × Forage</div>
       <h3 class="proj-name">Data Visualisation: Empowering Business with Effective Insights</h3>
       <ul class="proj-list"><li>Framing the Business Scenario</li><li>Choosing the Right Visuals</li><li>Creating Effective Visuals</li><li>Communicating Insights</li></ul>
-      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
+      <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
     </div>
     <div class="proj-card rv">
       <div class="proj-tag">British Airways × Forage</div>
       <h3 class="proj-name">Data Science Job Simulation</h3>
       <ul class="proj-list"><li>Modelling lounge eligibility at Heathrow T3</li><li>Predicting customer buying behaviour</li></ul>
-      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
+      <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Completed May 2026</div>
     </div>
     <div class="proj-card rv" style="border-color:var(--purple-border)">
       <div class="proj-tag" style="color:var(--purple)">West-Coast Pharmaceuticals</div>
       <h3 class="proj-name">BD Executive — Intermediate Level</h3>
       <ul class="proj-list"><li>Pharma & Export Business Development</li><li>Internal Capability Development Program</li><li>Authorized by Mr. Kamlesh Patel, M.D.</li></ul>
-      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;background:var(--purple-glow);border:1px solid var(--purple-border);border-radius:6px;font-family:var(--mono);font-size:.6rem;color:var(--purple)">✦ Professional Certification</div>
-      <div style="font-family:var(--mono);font-size:.62rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Issued 02 Feb 2026</div>
+      <div style="display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:5px 12px;background:var(--purple-glow);border:1px solid var(--purple-border);border-radius:6px;font-family:var(--mono);font-size:.58rem;color:var(--purple)">✦ Professional Certification</div>
+      <div style="font-family:var(--mono);font-size:.6rem;color:var(--muted);margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">Issued 02 Feb 2026</div>
     </div>
   </div>
 </section>
 
-<!-- TECH STACK -->
 <section id="techstack">
   <div class="sec-header rv">
     <span class="sec-num">06 //</span>
@@ -353,7 +538,6 @@
   </div>
 </section>
 
-<!-- CONTACT -->
 <section id="contact">
   <div class="sec-header rv">
     <span class="sec-num">07 //</span>
@@ -381,6 +565,10 @@
       <div class="c-link" style="cursor:default">
         <div class="c-left"><div class="c-icon">📍</div><div><div class="c-name">Location</div><div class="c-val">Ahmedabad, Gujarat, India</div></div></div>
       </div>
+      <button onclick="downloadResume()" class="c-link" style="width:100%;text-align:left;cursor:pointer;background:var(--purple-glow);border-color:var(--purple-border)">
+        <div class="c-left"><div class="c-icon" style="color:var(--purple)">📄</div><div><div class="c-name" style="color:var(--purple)">Resume</div><div class="c-val">Download PDF</div></div></div>
+        <div class="c-arrow" style="color:var(--purple)">↓</div>
+      </button>
     </div>
   </div>
 </section>
@@ -390,8 +578,22 @@
   <div class="ft-text">Designed & Developed by <span>Vraj Patel</span></div>
 </footer>
 
-<style>@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}</style>
 <script>
+// Embedded resume PDF (base64)
+const RESUME_B64 = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDYgMCBSCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMSAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjIgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago0IDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLU9ibGlxdWUgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YzIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNSAwIG9iago8PAovQ29udGVudHMgMTEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0Y0IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNyAwIG9iago8PAovQ29udGVudHMgMTIgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMTAgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1BhZ2VNb2RlIC9Vc2VOb25lIC9QYWdlcyAxMCAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MDUxODExMTUzNCswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDUxODExMTUzNCswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iagoxMCAwIG9iago8PAovQ291bnQgMiAvS2lkcyBbIDUgMCBSIDcgMCBSIF0gL1R5cGUgL1BhZ2VzCj4+CmVuZG9iagoxMSAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyOTc5Cj4+CnN0cmVhbQpHYXVITT5CZWReKDRPVDVmSXE6bTRVMjgsP3BqKmcqKCFUWFV1O0kpYkY2WS1ATEgiQkNsVGQpQWxkT11wPVlVZll1PTNLUFlBQWArQ0lrPmdRdWkuPklMMmFeUiJqPC9jXm5aRTpoLU9iRCsrUS9AWGBYajl1NlZLPi5udHI1dCZXQz40Yl1LQz85UkcyKV1bNTVgIkJHJ15VWV88Ly9TbUZqMl5mYEE2aSgjLll1JGYmVCc+QW1xc0MnMllnPkYoJjZbVUJmYmlRJy4iKks1VGxpOVYxUF47QXJUQk5EPCVLRHJnSEQrOFsnWjtGckttQnBlRUZrZmEoZjdkOC9YM0I9MCddTyFMZ3RGL1AvXysmRUZWN0BMI1gvQig/Y0ViaFtRUF5tTENkX2FoW1YjZHJhXU1QamZWKV5GaDItTypXNilaWCkjQVhlJ1A4K2RvTFknSWBxPWdiS29QYWpwTilpKVxQJGQyI0JtKU9VVy1TJkw2Y2NRN0dfRWc0JUJJa0EzRmRnXjtMNkllbFJcIW9MRjtiQWw4IkpGPSZVakhgN2Q7O1dKI2pASitXPlM5V2dCJVE/MD50ISRpISo/WFoiTC1eIXEjdDAsZVVdZnBraFhOJD8oTilfSEFyKjw/KXFQaz5tTENkQEQkWjZbVEQxVURXbVg2NTUkbFU0V0lhNl1HWltLX1s/bDNOM0NPUUs/R29gXmxLVVNnWj1NNCE0czxPcGVcV3M+ZyldT1QqT1NqPz9wdCJEPXAiITJRbzJfZ0hlS2A9ZWpndDhrNVloVWB0X25CTFxNb0JFQlBMJmRUKl9oWzlhNzlbNydBUCI3RlkiUio8QGpidE4wS3EiJT9RbDdhdFYwQTApKU1qMzpoa1lvcVUmY1hYa04zM2Mxa1BJcytZOyZ0YHFVdTgiLVNrKGlqRnJOKkk1Xj1iYyRvUm9YWSpKViRkO1QhQkknXlMuaVVaK2pEOD84Vzk5MlI/Nz9cIltQUEMmcjlLcC09V0c3S2VlQ0g0MiYocTtDcyVqK0pFPVs2Pmc3aXJzTGBTaXRsYHJwTSUhZyVDZGhLb28rUzlkPyJbSTc6OixpNTJJIW5SMEg5KEBtSC1DJDNZdSY2RTo1P0gyPGVcO1NzYDlnNlY7X2tcXT8iRFpzVi8tbTJCdVBqInA0cWkpYVVAND9zOC9qSCo9UmBIOToxWD5NYkhrMD43YkV0bj05YGpMdUpUQjVEWkpUWEs9QCowcEooUXQrIlc2T21vckhabThhRydVK2pAJmdvNyQwNFldQVNEKktGb09EIllzNF0pUU5dQz4+b2osRSYhNy1udCNVP1YlMERNUHBOODlIS15rNm8wKkRlayRHZjhUQFcyPWg/ciRuIWc/M205O1JKZjs+KTtyTnRsT2gyOk41JkhUbm1CbHVAJkAkXnE9RD4/QWM6b29oNWw7WFdQZTxGWVw/YWMxWkImYTZPIS04X1srTmQlKF1PUU5wVmFyIUxEO15uTzhQLnRPPE0uRVZMJygqTUVPby05K0ROMDdhKWRnU2VFVC9Sb0dCI04uXVMoKCxwTUFfJ0E8Yz9JNm5dPyJObjEpQ0gvTzIvV2JZM09CPEQubjw/S3E7RWRIR0J1IyI/JVBzXjVhZ2hGUzVTKT0zRWQhWUdpbV80OmUyYnJRKiZsdUxWcUdsbWBzKGw9YDszXk5GLFtAPiNSczBdVmpRJFxqPTBZVCVUNmRXPkhzM2Q9PGgmcE8iKzxqOigoUShPcDNPKUBhMj1VSUVJWmJHclRGTGFVdTNqJGAlIVdnalhmYW1BbFZUWm9RTWo0WTUoU3MudDt0PiVOJ1NSWGdZSVwzJ0oyPUluUztgSFxcQk1TVGxfRCYhRS4oM1FRXGtSWWAnKVtxTyEqZTZQcmRqN0laVj1ROjlwSE0+Q2thbnAxPSpVY1xdSDxZTUBYUE5EMTFnZSYnMEYuKGAzb1VgNzkzcEFrJShJJzIpXD5gcTU/ZDRoNEQ9W2UvaChtKmgrb1ltUSNJaFZDPjpQRkpiTSw4X1ZyVVZROk0nYy9iQGs+akIzJkhLRFZsI3VmN0hJa0RaLWxYOUBzcW86WmtqMFZXKShiUUxaKiI+RDQwUCk2Q1J0amo3ajtdQ2o2VVMvUD4jPzw0Sj4/YEdHPUI7R11PJUZcN0BxUldOR0JcWCpqOFNxQ1tcPCk5bGg9bHFUKGk+WGUrSlElLVUjKkYuS1VaRVMvcmsxaWo8YUotW2tzOilcS2ZCcS11WWIiZV5FNiVzU2c0NF9PTj9hb3RtXUw+XStfTGVia1xSMlgyKj4zT2RCL1NFaztPLDhOVlAibydUNDZEMFxqOURiaVotY1BlN2F0NlcmW2ZaTSk4U0E4ITpWQl9YU1tIXm1NZ1lRbTwhcD8zYSk6ZiViX2okZEZRXWNfSj48RTpCUGNXKyJgcE8sSGNCby4vdVteIWBfT00nQiJtO2YhR2EidGcrZDpGWCRuRSRoP1huTikrOkRxMixDTm9xKXNEcytBMiojOFkmI3FFPkI/IyRlaEklcWlnTD1ySCk2QkFMZ1B0OXEwKUowJmJBJ045NkRWSDFTUjBVUWtYOGI6TCQsKWlsQ0VSWFo1PFkrW1EpQGorQ0wmT0gtPllLJSQ9MnU6UiwsakZwKCZYYyY/MHBhOSdjX0RSPGpkP1NkRWpPSiFgaU41TVFbbDU+ZFVTYz9vRzQ8bytlQmc7LT5cYUYiSUclNCEnZTUwdVRjTDhmP2pPaCEpOlI3ckhaTUpcTW43ImBvTFxQI1EjN3BzbkhyNih0YyNpVWM3ZjRrUFY2bjIlWyRHRE5fPSkiS2wzbDE1RTBBckJLPktcJVFta2RmLiJLV0ZoRVhpXFVJJkFLO2BGRm1dOjhfOl4sQ104QjpcPjBeLDlASlApKE5hMypxNWVlKy0zbidJW1ZcLkJyJGVkOyFdWSxWWCxvMk8iTUNRUkJAVWtTZ0BVO0VgNi8vJzo3bE83ZCU9V2lpPjZiJXRhSXI8IVQpai9AS2V0XkxEcSwka1Y/I21OXVdLNjhiMyRsaS1UIkgqNEAqWHRbbkNUQUVtMjpYO09HI1ledEU/az8tTSdEMGJlYGByYjlsZyxuajE5SV9gaF1xXS5yLWltNlZNOj83YFZGMSRfKyRJKmUyVSssU2FNRS0tLyYiW25eRiMyREZBPmpgcW4+bFZWQk5oLUVuXF5kIi1NNkNZN1gmcEAqVy48TVB0MlVLRzpcJyhmaCUxUE5KKm88Njo9XjxZcFpvPVRmRmdSV2BvKlxUTiJPZEsmdVxZOXNbXzQyVVM3PHAlayI9JTMzJzZFNi01UF1QSUVVaiRDRlMrOCFSTF84byhDODh1aiQxa11MMidddWUrT0kwK0soSlYmMTlvIVkiaT9YaStnOl4pUkc8MlsxaGZORVhpY0w1SUZzOHE5RDBUP0VXJXUoNkJJUXArVEs2LFwzNDVda0NPbUFKJE8sWl1PYWNwPUlATGw0ZWBlakxyKlMnXltIdG5KXCZecl1XVWFVKFxLKFV1MTdBXGkjOF1sUipIbj9uNyItQ0RPV0pgKG5iJSVxNkdyMiVDUClWZC10bDJqS2J0Z2dTXl9gXGU9PkhmXzghUmA9K1FcNFRRW2opVzdOaDtxKF5OPiFWNDwwPkg+aShRQD4qJShLdHEkNDM3MVBOKDwwUkwhbkZATUVyTDhvRDlcM1ZsO0F0RUxfZTs1aWk/LHBlJlFhW2Y5QiY7Wkc9QlErIWdXbU1bY0dAViY1RkNCRXE9TGdRVVQqVUhDNWNIMV1gJ1JUb3IrY2xIPikoJz5qSyFea0JUYGFXIT9cNWVXWzBUOlM0WUlXVlE+JmNzazkmL04uNTIkSHFDW2dxbSdjTm9MOCo8V2U0bG5SdCZxUiclO2NlWWxYMkx0SlwvcGFiRCVuXzFCaD1KR1pYSz9gQjVJZyFGMkxCfj5lbmRzdHJlYW0KZW5kb2JqCjEyIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDExMjUKPj4Kc3RyZWFtCkdhdWBSOWxvJkkmQUBDMm0lbExZZGtWJW9uWTgmLi5vQmI5Tmw9UzpjaWtVWiZoLUFNISwsSCk6NElWV1BjWldWUzdpUEctImQ+bktRZClRXVxOX2woTjdiI1ZBNmxsSmBkQ0JLTDFoKG5KaSgmOTouKVpoWmkuampaJTNhM3E9XiZVJCM4KCRoL1pAZmJub0sqKE9vXTs8ITNcIyYnMj9oMklqOE9wW2I9K0VTKiJCXjkxJ10lZihsQCVFVFU4UGhFQClDJyE3JSljOXBDMTQzYG4jRCssSlwlKV1ML1BkN25oKSYxJic9UV9QXS0qazwyO19GOCpaL0thSklnUl1zL04xaSdhOHNaMlFpNTZfImpiP0JpcTc5c1MiVFZmQiJpRjEiM0oyKk0wYz5gW2hSZj1XIl1Ub1c3VGEiZCxqJCUwNy4wclIvSSdtTG1BLWsvXUEsJTpHS0lGJTw2cyFXPSxdY2RHNEMnL0JvS15ELzslV1ApJFBNWihiKywyUmApOG5DckhSaHRyWUxGPz1VMiI1WkkjIy4xYTFcL2lGPkshTCQsWzVGSz5YRzAzLyY2OjhtJzhGMVNPbiRQXCgqNltscUgsZSYxQWtjLCxBKmdccGtCZkVDSzFTWVVKSDFlXDgqMSVRKCZYLj9pXj4xQ0xyaDsvSEJfRT8uaUM7aGNbQVNqaDQ+NFo4XS0/MFlfKTIyc1FGcGNqI2ktITNCLyFXaTlZZWxWOSRbcChoayxGYT0sQzMrXi04ViVoY0k4WVMmRCJKb0ZfJiVjR1U9OD5iVSgkYyZpUlk7Wiksbi4mIl5VXCVrSSVfQ0s9I2VFM0Y4THF1S2pEYmg2NWApN190UUB0MSF1QWg3MlI5Tk5lLChpbWNwcShmRGVeLS5iOVRPNyojV0s+MExRY28zOnEuYkFEWDxDPV1MKTYzSGVUPzcsJkFJJmotPiwhcnJuLVZtSiFCVWk4Q0Q6VGpRIjhWSSxZJSFlJVkxSlRLZUwmOTFUSCZEWkBMK1BSayEuMD9CTTBbdTBHOlRZZUAoJnU8PiZbU0ozKT5jUzN1P3JnPllqJjM9PmNtbXNEbCJbcTJnOiNJSUdxQG1iL1hKLm9VNScuaG5Mci9vYDcqLGMmND1JcGM0ImtFIkpJUV5uLl8lKiY9QShVWktVUz9XLG1zOGYxZyEhTkNjL25AWEVqP1JyWidNITEnVVQ0WD1ab1MvL2NzWz1xayJRbkh1XTo0XFtrOGEkWEVdXCI7YzJHLElPQyVXTi9hOStSbTsxam9UZj0hTjZFLyZONHJ0M15lVCkwTjBiRS8iX2U6cUJWRSw6cSotITQjYVliYkFwOz4wWSQpUVRtVT1jXzc9Wkc3aDxiNmRbWWQ4cnAlJS5LLD41M2xhUmxPRjcnUV5oV2EnaT1gVy5cWUNAUVgnZiZEP1laZkpoaV9NWDpFQGo7UV1GNmlCXFg7W2M9TSpNSjpiJipZQURdcldfKlRsIyR+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDEzCjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTIyIDAwMDAwIG4gCjAwMDAwMDAyMjkgMDAwMDAgbiAKMDAwMDAwMDM0MSAwMDAwMCBuIAowMDAwMDAwNDU2IDAwMDAwIG4gCjAwMDAwMDA2NjEgMDAwMDAgbiAKMDAwMDAwMDc0NCAwMDAwMCBuIAowMDAwMDAwOTQ5IDAwMDAwIG4gCjAwMDAwMDEwMTggMDAwMDAgbiAKMDAwMDAwMTI5OCAwMDAwMCBuIAowMDAwMDAxMzY0IDAwMDAwIG4gCjAwMDAwMDQ0MzUgMDAwMDAgbiAKdHJhaWxlcgo8PAovSUQgCls8MjA1MTgyZDllZWIxN2ZhY2Y1MDhmMzQ1Zjc0ZTFmOTE+PDIwNTE4MmQ5ZWViMTdmYWNmNTA4ZjM0NWY3NGUxZjkxPl0KJSBSZXBvcnRMYWIgZ2VuZXJhdGVkIFBERiBkb2N1bWVudCAtLSBkaWdlc3QgKG9wZW5zb3VyY2UpCgovSW5mbyA5IDAgUgovUm9vdCA4IDAgUgovU2l6ZSAxMwo+PgpzdGFydHhyZWYKNTY1MgolJUVPRgo=";
+
+function downloadResume(){
+  const bytes=atob(RESUME_B64);
+  const arr=new Uint8Array(bytes.length);
+  for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);
+  const blob=new Blob([arr],{type:'application/pdf'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='Vraj_Patel_Resume.pdf';
+  document.body.appendChild(a);a.click();
+  document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+
 // Cursor
 const cur=document.getElementById('cur'),trail=document.getElementById('curTrail');
 let mx=0,my=0,tx=0,ty=0;
@@ -415,7 +617,6 @@ function toggleSkill(id){
   else{document.querySelectorAll('.skill-card.open').forEach(c=>{c.classList.remove('open');c.querySelector('.skill-body').style.maxHeight='0'});card.classList.add('open');body.style.maxHeight=body.scrollHeight+'px'}
 }
 
-// Mobile menu
 function closeMob(){document.getElementById('mobMenu').classList.remove('active');document.getElementById('hamburger').classList.remove('active')}
 </script>
 </body>
